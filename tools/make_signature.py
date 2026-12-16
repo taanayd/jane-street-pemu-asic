@@ -2,19 +2,22 @@
 """
 Generates the 'TD 2026' signature macro (Tanay Das) for the Tiny Tapeout IHP tile:
 macros/pemu_signature.gds + .lef, following https://tinytapeout.com/guides/creating-silicon-art/
-(IHP: art on TopMetal1 126/0, PR boundary 189/4).
+(PR boundary 189/4). The art is on Metal4 (50/0), the top routing layer of a Tiny Tapeout
+CMOS5L tile: TT's precheck forbids TopMetal1 in CMOS5L project GDS (it belongs to the chip-level
+power grid). The macro is small enough to sit between two Metal4 power-strap pairs
+(50 um pitch), and its LEF blocks Metal4 so the router keeps clear of it.
 
 The font uses only whole pixels that share edges (no corner-only contacts); the "D" has
-45-degree corners (allowed on TopMetal1). The pixel (2.4 um) is above TopMetal1's 1.64 um minimum width and
-space (TM1.a / TM1.b).
+45-degree corners. The pixel (1.3 um) is far above Metal4 minimum width and
+space (0.20 / 0.21 um).
 Decorative only: no pins, no power, no connection to the design.
 """
 import os
 import klayout.db as db
 
 NAME = "pemu_signature"
-PX = 2.4                     # um per font pixel
-MARGIN = 3.0                 # um from glyphs to the PR boundary
+PX = 1.3                     # um per font pixel
+MARGIN = 1.0                 # um from glyphs to the PR boundary
 TEXT = "TD 2026"
 FONT = {                     # 5 rows, top first
     "T": ["###", ".#.", ".#.", ".#.", ".#."],
@@ -31,7 +34,7 @@ def build():
     ly = db.Layout()
     ly.dbu = 0.001
     top = ly.create_cell(NAME)
-    tm1 = ly.layer(126, 0)
+    tm1 = ly.layer(50, 0)       # Metal4.drawing
     prb = ly.layer(189, 4)
     region, x = db.Region(), 0
     for ch in TEXT:
@@ -41,11 +44,11 @@ def build():
             outer = db.DPolygon([db.DPoint(x0, y0), db.DPoint(x0 + wd - PX, y0),
                                  db.DPoint(x0 + wd, y0 + PX), db.DPoint(x0 + wd, y0 + ht - PX),
                                  db.DPoint(x0 + wd - PX, y0 + ht), db.DPoint(x0, y0 + ht)])
-            c, xi0, yi0, xi1, yi1 = 1.0, x0 + PX, y0 + PX, x0 + wd - PX, y0 + ht - PX
+            c, xi0, yi0, xi1, yi1 = 0.55, x0 + PX, y0 + PX, x0 + wd - PX, y0 + ht - PX
             inner = db.DPolygon([db.DPoint(xi0, yi0), db.DPoint(xi1 - c, yi0), db.DPoint(xi1, yi0 + c),
                                  db.DPoint(xi1, yi1 - c), db.DPoint(xi1 - c, yi1), db.DPoint(xi0, yi1)])
-            # inner chamfer c = 1.0 um keeps the diagonal stroke (PX + c)/sqrt(2) = 2.40 um wide,
-            # and every vertex on the 5 nm grid; IHP allows 0/45/90-degree edges on TopMetal1
+            # inner chamfer c = 0.55 um keeps the diagonal stroke (PX + c)/sqrt(2) = 1.31 um wide,
+            # and every vertex on the 5 nm grid; IHP allows 0/45/90-degree edges on Metal4
             region += db.Region(outer.to_itype(ly.dbu)) - db.Region(inner.to_itype(ly.dbu))
             x += 5
             continue
@@ -76,7 +79,7 @@ MACRO {NAME}
   SIZE {w:.3f} BY {h:.3f} ;
   SYMMETRY X Y ;
   OBS
-    LAYER TopMetal1 ;
+    LAYER Metal4 ;
       RECT 0.000 0.000 {w:.3f} {h:.3f} ;
   END
 END {NAME}
@@ -84,8 +87,8 @@ END {NAME}
 END LIBRARY
 """
     open(os.path.join(OUT, NAME + ".lef"), "w").write(lef)
-    print(f"{NAME}: {w} x {h} um, {region.count()} TopMetal1 polygons, "
-          f"min width/space {PX} um (rule 1.64)")
+    print(f"{NAME}: {w} x {h} um, {region.count()} polygons, "
+          f"Metal4, min width/space {PX} um (rules 0.20/0.21)")
 
 
 if __name__ == "__main__":
