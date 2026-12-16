@@ -1,0 +1,86 @@
+Startpoint: _22562_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _20226_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: slow
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.159    0.159 ^ clkbuf_regs_0_clk/X (sg13cmos5l_buf_8)
+   0.157    0.317 ^ clkbuf_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.277    0.593 ^ clkbuf_2_3_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.298    0.891 ^ clkbuf_6_53_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.166    1.058 ^ clkbuf_9_424__f_clk_regs/X (sg13cmos5l_buf_8)
+   0.002    1.060 ^ _22562_/CLK (sg13cmos5l_dfrbpq_1)
+   0.291    1.351 ^ _22562_/Q (sg13cmos5l_dfrbpq_1)
+   0.246    1.597 ^ fanout2333/X (sg13cmos5l_buf_1)
+   0.290    1.887 ^ wire2335/X (sg13cmos5l_buf_2)
+   0.297    2.184 ^ fanout2316/X (sg13cmos5l_buf_1)
+   0.302    2.486 ^ wire2317/X (sg13cmos5l_buf_2)
+   0.553    3.039 ^ fanout2315/X (sg13cmos5l_buf_1)
+   0.623    3.662 ^ fanout2313/X (sg13cmos5l_buf_1)
+   0.186    3.848 v _15481_/Y (sg13cmos5l_inv_1)
+   0.375    4.223 v fanout1341/X (sg13cmos5l_buf_1)
+   0.566    4.789 v fanout1333/X (sg13cmos5l_buf_1)
+   0.464    5.253 v fanout1332/X (sg13cmos5l_buf_1)
+   0.401    5.654 v fanout1331/X (sg13cmos5l_buf_1)
+   0.295    5.949 v fanout1330/X (sg13cmos5l_buf_1)
+   0.156    6.105 ^ _11072_/Y (sg13cmos5l_a21oi_1)
+   0.155    6.259 v _11073_/Y (sg13cmos5l_a221oi_1)
+   0.445    6.704 ^ _11074_/Y (sg13cmos5l_nor3_1)
+   0.236    6.940 v _11075_/Y (sg13cmos5l_o21ai_1)
+   0.421    7.361 ^ _11117_/Y (sg13cmos5l_a22oi_1)
+   0.357    7.718 ^ wire1035/X (sg13cmos5l_buf_2)
+   0.559    8.277 ^ fanout1034/X (sg13cmos5l_buf_1)
+   0.191    8.468 v _11118_/Y (sg13cmos5l_inv_1)
+   0.260    8.728 v wire974/X (sg13cmos5l_buf_2)
+   0.457    9.184 v fanout972/X (sg13cmos5l_buf_1)
+   0.554    9.739 ^ _11284_/Y (sg13cmos5l_a22oi_1)
+   0.209    9.947 v _11285_/Y (sg13cmos5l_inv_1)
+   0.129   10.076 ^ _11286_/Y (sg13cmos5l_nor2_1)
+   0.191   10.267 v _11291_/Y (sg13cmos5l_a21oi_1)
+   0.151   10.418 ^ _11292_/Y (sg13cmos5l_nand3b_1)
+   0.476   10.894 v _11311_/Y (sg13cmos5l_o21ai_1)
+   0.292   11.186 v _11363_/Y (sg13cmos5l_nand2b_1)
+   0.221   11.406 v fanout211/X (sg13cmos5l_buf_1)
+   0.212   11.618 v wire212/X (sg13cmos5l_buf_4)
+   0.689   12.308 ^ _11427_/Y (sg13cmos5l_nor4_1)
+   0.437   12.744 ^ wire197/X (sg13cmos5l_buf_2)
+   0.197   12.942 ^ _11428_/X (sg13cmos5l_or2_1)
+   0.321   13.263 ^ _11430_/Y (sg13cmos5l_nand2b_1)
+   0.378   13.641 ^ fanout159/X (sg13cmos5l_buf_1)
+   0.293   13.933 ^ _11541_/X (sg13cmos5l_and2_1)
+   0.305   14.238 v _12153_/Y (sg13cmos5l_nand3b_1)
+   0.732   14.970 ^ _12154_/Y (sg13cmos5l_nor3_1)
+   0.571   15.541 ^ fanout111/X (sg13cmos5l_buf_1)
+   0.474   16.015 ^ fanout105/X (sg13cmos5l_buf_1)
+   0.426   16.441 ^ fanout103/X (sg13cmos5l_buf_1)
+   0.147   16.588 v _13383_/Y (sg13cmos5l_nor2_1)
+   0.114   16.702 ^ _13384_/Y (sg13cmos5l_a21oi_1)
+   0.604   17.306 ^ hold4418/X (sg13cmos5l_dlygate4sd3_1)
+   0.000   17.306 ^ _20226_/D (sg13cmos5l_dfrbpq_1)
+           17.306   data arrival time
+
+  20.000   20.000   clock clk (rise edge)
+   0.000   20.000   clock source latency
+   0.000   20.000 ^ clk (in)
+   0.157   20.157 ^ clkbuf_regs_0_clk/X (sg13cmos5l_buf_8)
+   0.154   20.312 ^ clkbuf_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.232   20.543 ^ clkbuf_2_0_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.349   20.892 ^ clkbuf_6_5_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.150   21.042 ^ clkbuf_9_43__f_clk_regs/X (sg13cmos5l_buf_8)
+   0.003   21.045 ^ _20226_/CLK (sg13cmos5l_dfrbpq_1)
+  -0.250   20.795   clock uncertainty
+   0.005   20.800   clock reconvergence pessimism
+  -0.200   20.600   library setup time
+           20.600   data required time
+-----------------------------------------------------------
+           20.600   data required time
+          -17.306   data arrival time
+-----------------------------------------------------------
+            3.294   slack (MET)
+
+

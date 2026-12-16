@@ -1,0 +1,23 @@
+{
+  "floorplan": "TT template tt_block_8x4_pgvdd.def",
+  "signature_location_um": [
+    1630,
+    12
+  ],
+  "target_density": 0.35,
+  "setup_slack_typ_ns": 11.193,
+  "hold_slack_typ_ns": 0.296,
+  "setup_slack_slow_ns": 6.076,
+  "hold_slack_slow_ns": 0.63,
+  "setup_slack_fast_ns": 13.1,
+  "hold_slack_fast_ns": 0.107,
+  "tns": "tns max 0.00",
+  "cell_area_um2": 370935,
+  "die_area_um2": 1225257,
+  "utilisation_pct": 30.3,
+  "clock_skew": "Clock clk\n   1.02 source latency _19870_/CLK ^\n  -0.93 target latency _22243_/CLK ^\n   0.25 clock uncertainty\n  -0.00 CRPR\n--------------\n   0.34 setup skew",
+  "drv_violators": "max fanout\n\nPin                                   Limit Fanout  Slack\n---------------------------------------------------------\nclkbuf_2_0_0_clk_regs/X                   8     16     -8 (VIOLATED)\nclkbuf_2_1_0_clk_regs/X                   8     16     -8 (VIOLATED)\nclkbuf_2_2_0_clk_regs/X                   8     16     -8 (VIOLATED)\nclkbuf_2_3_0_clk_regs/X                   8     16     -8 (VIOLATED)",
+  "fmax_typ_MHz_est": 113.5,
+  "fmax_slow_MHz_est": 71.8,
+  "instances": 97569
+}

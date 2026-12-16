@@ -1,0 +1,12 @@
+{
+  "clock_period_ns": 20.0,
+  "setup_slack_typ_ns": 9.502,
+  "hold_slack_typ_ns": 0.285,
+  "setup_slack_slow_ns": 3.294,
+  "hold_slack_slow_ns": 0.608,
+  "setup_slack_fast_ns": 12.53,
+  "hold_slack_fast_ns": 0.105,
+  "tns": "tns max 0.00",
+  "fmax_typ_MHz_est": 95.3,
+  "fmax_slow_MHz_est": 59.9
+}

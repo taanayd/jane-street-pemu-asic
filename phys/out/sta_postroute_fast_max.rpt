@@ -1,0 +1,56 @@
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _20139_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: fast
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (propagated)
+   4.000    4.000 ^ input external delay
+   0.016    4.016 ^ rst_n (in)
+   0.087    4.104 ^ fanout2633/X (sg13cmos5l_buf_1)
+   0.106    4.210 ^ wire2634/X (sg13cmos5l_buf_2)
+   0.151    4.361 ^ fanout2632/X (sg13cmos5l_buf_1)
+   0.160    4.520 ^ fanout2631/X (sg13cmos5l_buf_1)
+   0.161    4.681 ^ fanout2630/X (sg13cmos5l_buf_1)
+   0.159    4.840 v _09992_/Y (sg13cmos5l_nand2b_1)
+   0.155    4.995 v fanout1581/X (sg13cmos5l_buf_1)
+   0.291    5.286 ^ _10416_/Y (sg13cmos5l_nor2_1)
+   0.433    5.719 v _11429_/Y (sg13cmos5l_nand4_1)
+   0.268    5.987 ^ _11430_/Y (sg13cmos5l_nand2b_1)
+   0.148    6.135 ^ fanout159/X (sg13cmos5l_buf_1)
+   0.122    6.258 ^ _11541_/X (sg13cmos5l_and2_1)
+   0.131    6.389 v _12153_/Y (sg13cmos5l_nand3b_1)
+   0.198    6.587 ^ _12162_/Y (sg13cmos5l_nor2_1)
+   0.179    6.766 ^ fanout84/X (sg13cmos5l_buf_1)
+   0.147    6.913 ^ fanout80/X (sg13cmos5l_buf_1)
+   0.169    7.082 ^ fanout79/X (sg13cmos5l_buf_1)
+   0.176    7.258 ^ fanout78/X (sg13cmos5l_buf_1)
+   0.054    7.313 v _13195_/Y (sg13cmos5l_nor2_1)
+   0.041    7.353 ^ _13196_/Y (sg13cmos5l_a21oi_1)
+   0.259    7.612 ^ hold3605/X (sg13cmos5l_dlygate4sd3_1)
+   0.000    7.613 ^ _20139_/D (sg13cmos5l_dfrbpq_1)
+            7.613   data arrival time
+
+  20.000   20.000   clock clk (rise edge)
+   0.000   20.000   clock source latency
+   0.000   20.000 ^ clk (in)
+   0.102   20.102 ^ clkbuf_regs_0_clk/X (sg13cmos5l_buf_8)
+   0.065   20.167 ^ clkbuf_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.098   20.266 ^ clkbuf_2_1_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.137   20.403 ^ clkbuf_6_16_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.065   20.468 ^ clkbuf_9_132__f_clk_regs/X (sg13cmos5l_buf_8)
+   0.002   20.469 ^ _20139_/CLK (sg13cmos5l_dfrbpq_1)
+  -0.250   20.219   clock uncertainty
+   0.000   20.219   clock reconvergence pessimism
+  -0.077   20.142   library setup time
+           20.142   data required time
+-----------------------------------------------------------
+           20.142   data required time
+           -7.613   data arrival time
+-----------------------------------------------------------
+           12.530   slack (MET)
+
+

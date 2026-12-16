@@ -1,0 +1,87 @@
+Startpoint: _22562_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _20139_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: typ
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.126    0.126 ^ clkbuf_regs_0_clk/X (sg13cmos5l_buf_8)
+   0.100    0.226 ^ clkbuf_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.168    0.394 ^ clkbuf_2_3_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.211    0.604 ^ clkbuf_6_53_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.107    0.711 ^ clkbuf_9_424__f_clk_regs/X (sg13cmos5l_buf_8)
+   0.002    0.713 ^ _22562_/CLK (sg13cmos5l_dfrbpq_1)
+   0.184    0.897 ^ _22562_/Q (sg13cmos5l_dfrbpq_1)
+   0.155    1.052 ^ fanout2333/X (sg13cmos5l_buf_1)
+   0.182    1.234 ^ wire2335/X (sg13cmos5l_buf_2)
+   0.190    1.424 ^ fanout2316/X (sg13cmos5l_buf_1)
+   0.188    1.612 ^ wire2317/X (sg13cmos5l_buf_2)
+   0.355    1.967 ^ fanout2315/X (sg13cmos5l_buf_1)
+   0.395    2.362 ^ fanout2313/X (sg13cmos5l_buf_1)
+   0.116    2.478 v _15481_/Y (sg13cmos5l_inv_1)
+   0.227    2.704 v fanout1341/X (sg13cmos5l_buf_1)
+   0.344    3.048 v fanout1333/X (sg13cmos5l_buf_1)
+   0.283    3.331 v fanout1332/X (sg13cmos5l_buf_1)
+   0.241    3.572 v fanout1331/X (sg13cmos5l_buf_1)
+   0.183    3.756 v fanout1330/X (sg13cmos5l_buf_1)
+   0.098    3.854 ^ _11072_/Y (sg13cmos5l_a21oi_1)
+   0.095    3.949 v _11073_/Y (sg13cmos5l_a221oi_1)
+   0.283    4.232 ^ _11074_/Y (sg13cmos5l_nor3_1)
+   0.140    4.372 v _11075_/Y (sg13cmos5l_o21ai_1)
+   0.266    4.638 ^ _11117_/Y (sg13cmos5l_a22oi_1)
+   0.219    4.858 ^ wire1035/X (sg13cmos5l_buf_2)
+   0.358    5.216 ^ fanout1034/X (sg13cmos5l_buf_1)
+   0.120    5.336 v _11118_/Y (sg13cmos5l_inv_1)
+   0.157    5.493 v wire974/X (sg13cmos5l_buf_2)
+   0.281    5.774 v fanout972/X (sg13cmos5l_buf_1)
+   0.351    6.125 ^ _11284_/Y (sg13cmos5l_a22oi_1)
+   0.129    6.254 v _11285_/Y (sg13cmos5l_inv_1)
+   0.082    6.336 ^ _11286_/Y (sg13cmos5l_nor2_1)
+   0.117    6.453 v _11291_/Y (sg13cmos5l_a21oi_1)
+   0.096    6.549 ^ _11292_/Y (sg13cmos5l_nand3b_1)
+   0.287    6.836 v _11311_/Y (sg13cmos5l_o21ai_1)
+   0.176    7.012 v _11363_/Y (sg13cmos5l_nand2b_1)
+   0.135    7.147 v fanout211/X (sg13cmos5l_buf_1)
+   0.129    7.276 v wire212/X (sg13cmos5l_buf_4)
+   0.445    7.721 ^ _11427_/Y (sg13cmos5l_nor4_1)
+   0.265    7.986 ^ wire197/X (sg13cmos5l_buf_2)
+   0.125    8.111 ^ _11428_/X (sg13cmos5l_or2_1)
+   0.202    8.313 ^ _11430_/Y (sg13cmos5l_nand2b_1)
+   0.233    8.546 ^ fanout159/X (sg13cmos5l_buf_1)
+   0.186    8.731 ^ _11541_/X (sg13cmos5l_and2_1)
+   0.191    8.923 v _12153_/Y (sg13cmos5l_nand3b_1)
+   0.311    9.233 ^ _12162_/Y (sg13cmos5l_nor2_1)
+   0.283    9.517 ^ fanout84/X (sg13cmos5l_buf_1)
+   0.231    9.747 ^ fanout80/X (sg13cmos5l_buf_1)
+   0.263   10.010 ^ fanout79/X (sg13cmos5l_buf_1)
+   0.270   10.280 ^ fanout78/X (sg13cmos5l_buf_1)
+   0.082   10.363 v _13195_/Y (sg13cmos5l_nor2_1)
+   0.063   10.426 ^ _13196_/Y (sg13cmos5l_a21oi_1)
+   0.380   10.806 ^ hold3605/X (sg13cmos5l_dlygate4sd3_1)
+   0.000   10.806 ^ _20139_/D (sg13cmos5l_dfrbpq_1)
+           10.806   data arrival time
+
+  16.667   16.667   clock clk (rise edge)
+   0.000   16.667   clock source latency
+   0.000   16.667 ^ clk (in)
+   0.124   16.791 ^ clkbuf_regs_0_clk/X (sg13cmos5l_buf_8)
+   0.098   16.889 ^ clkbuf_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.163   17.052 ^ clkbuf_2_1_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.188   17.240 ^ clkbuf_6_16_0_clk_regs/X (sg13cmos5l_buf_8)
+   0.096   17.336 ^ clkbuf_9_132__f_clk_regs/X (sg13cmos5l_buf_8)
+   0.002   17.337 ^ _20139_/CLK (sg13cmos5l_dfrbpq_1)
+  -0.250   17.087   clock uncertainty
+   0.004   17.091   clock reconvergence pessimism
+  -0.117   16.975   library setup time
+           16.975   data required time
+-----------------------------------------------------------
+           16.975   data required time
+          -10.806   data arrival time
+-----------------------------------------------------------
+            6.169   slack (MET)
+
+

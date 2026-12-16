@@ -1,0 +1,9 @@
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+clkbuf_2_0_0_clk_regs/X                   8     16     -8 (VIOLATED)
+clkbuf_2_1_0_clk_regs/X                   8     16     -8 (VIOLATED)
+clkbuf_2_2_0_clk_regs/X                   8     16     -8 (VIOLATED)
+clkbuf_2_3_0_clk_regs/X                   8     16     -8 (VIOLATED)
+

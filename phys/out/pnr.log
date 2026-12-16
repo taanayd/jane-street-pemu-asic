@@ -1,0 +1,60 @@
+### 
+create_clock -name clk -period 20.0 [get_ports clk]
+set_clock_uncertainty 0.25 [all_clocks]
+set_input_delay  4.0 -clock clk [delete_from_list [all_inputs] [get_ports clk]]
+set_output_delay 4.0 -clock clk [all_outputs]
+set_driving_cell -lib_cell sg13cmos5l_buf_4 -pin X [delete_from_list [all_inputs] [get_ports clk]]
+set_load 0.006 [all_outputs]
+  (0.0s)
+
+### read_def -floorplan_initialize /opt/tt/tech/ihp-sg13cmos5l/def/tt_block_8x4_pgvdd.def  (0.0s)
+
+### set_wire_rc -signal -layer Metal2
+set_wire_rc -clock -layer Metal3  (0.0s)
+
+### 
+add_global_connection -net VPWR -pin_pattern {^VDD$} -power
+add_global_connection -net VGND -pin_pattern {^VSS$} -ground
+global_connect
+set_voltage_domain -power VPWR -ground VGND
+define_pdn_grid -name stdcell_grid -starts_with POWER -voltage_domain CORE -pins Metal4
+add_pdn_stripe -grid stdcell_grid -layer Metal1 -width 0.44 -followpins
+add_pdn_stripe -grid stdcell_grid -layer Metal4 -width 2.1 -pitch 50 -offset 10 -spacing 22.9
+add_pdn_connect -grid stdcell_grid -layers {Metal1 Metal4}
+pdngen
+  (0.1s)
+
+### global_placement -density 0.35 -pad_left 0 -pad_right 0  (4.6s)
+
+### estimate_parasitics -placement  (1.4s)
+
+### repair_design -max_wire_length 300  (4.0s)
+
+### detailed_placement  (0.2s)
+
+### estimate_parasitics -placement  (1.5s)
+
+### clock_tree_synthesis -root_buf sg13cmos5l_buf_8 -buf_list {sg13cmos5l_buf_8 sg13cmos5l_buf_4 sg13cmos5l_buf_2 sg13cmos5l_buf_1}  (9.7s)
+
+### set_propagated_clock [all_clocks]  (0.0s)
+
+### estimate_parasitics -placement  (1.7s)
+
+### repair_timing -setup -setup_margin 0.1  (2.7s)
+0
+### repair_timing -hold -hold_margin 0.1 -max_buffer_percent 60  (23.1s)
+1
+### detailed_placement  (0.2s)
+
+### filler_placement {sg13cmos5l_decap_8 sg13cmos5l_decap_4 sg13cmos5l_fill_2 sg13cmos5l_fill_1}  (0.2s)
+
+### check_placement -verbose  (0.3s)
+
+### set_routing_layers -signal Metal1-Metal4 -clock Metal1-Metal4  (0.0s)
+
+### global_route -allow_congestion -congestion_report_file /home/claude/pemu/phys/out/congestion.rpt  (4.7s)
+
+### estimate_parasitics -global_routing  (2.5s)
+
+### detailed_route -output_drc /home/claude/pemu/phys/out/droute_drc.rpt -verbose 1 -droute_end_iter 20  (2598.7s)
+
