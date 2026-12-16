@@ -126,8 +126,8 @@ bug.
 * **Root cause**: the TT art guide's IHP example draws on TopMetal1, which is fine on
   SG13G2 tiles, but on SG13CMOS5L TopMetal1 belongs to the chip-level power grid. The local
   IHP DRC deck has no such rule, so only TT's own precheck could catch it.
-* **Fix**: the signature moved to Metal4, shrunk to 35.8 × 8.5 µm to fit between two
-  Metal4 power-strap pairs, with a Metal4 blockage in its LEF.
+* **Fix**: a Metal4 version was prepared, but the signature was finally **removed** from
+  the submission, so the sign-off flow runs on the unmodified TT configuration.
 * **Also found on the way**: a pin-less macro makes LibreLane's default macro power grid
   fail (PDN-0217); fixed with `src/pdn_cfg.tcl` (TAPEOUT.md).
 

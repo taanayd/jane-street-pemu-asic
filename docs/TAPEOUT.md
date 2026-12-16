@@ -59,35 +59,23 @@ PEMU closes at its 50 MHz design clock in all corners. 60 MHz misses the slow co
 | Cell area (excluding fill/decap) | 370 935 µm² = **30.3 %** of the 1 225 257 µm² die (1724.16 × 710.64 µm) |
 | Instances | 3171 flip-flops, 585 clock buffers, 3564 hold-delay cells; 97.6 k including fill |
 | Clock skew (setup) | 0.34 ns, including 0.25 ns uncertainty |
-| Signature | "TD 2026" on TopMetal1, 68.4 × 18 µm at (1630, 12) µm, see below |
+| Signature | removed before submission, see below |
 
-### Silicon signature
+### Silicon signature (tried, then removed)
 
-A small "TD 2026" (Tanay Das) is drawn on **Metal4** in the bottom-right corner, 35.8 × 8.5 µm,
-following Tiny Tapeout's [silicon art guide](https://tinytapeout.com/guides/creating-silicon-art/).
+A small "TD 2026" signature was added as Tiny Tapeout silicon art and then **removed before
+submission**, to keep the sign-off flow free of anything not needed for the chip:
 
-* **Why Metal4, not TopMetal1.** The guide's IHP example uses TopMetal1, but on CMOS5L the TT
-  precheck forbids TopMetal1 in a project's GDS ("Forbidden layer TopMetal1.drawing",
-  layer 126/0): it belongs to the chip-level power grid. The first official run failed on
-  exactly that (BUGS.md, finding 010). Metal4 is the top routing layer of the tile.
-* **Placement.** Metal4 also carries the tile's vertical power straps (2.1 µm pairs every
-  50 µm). The signature is 35.8 µm wide and placed at x = 1671.6 µm, inside the ~44 µm gap
-  between two strap pairs; its LEF blocks Metal4 over its footprint so the router keeps clear.
-* `tools/make_signature.py` generates `macros/pemu_signature.gds` and `.lef`: 1.3 µm pixels
-  joined edge to edge (Metal4 minimum width/space 0.20/0.21 µm), the "D" with 45° corners,
-  every vertex on the 5 nm grid.
-* `src/project.v` instantiates it as a `(* blackbox *) (* keep *)` module with no pins.
-  `src/config.json` places it (`MACROS`) and marks it unconnected on purpose
-  (`IGNORE_DISCONNECTED_MODULES`, `ERROR_ON_DISCONNECTED_PINS: false`). Because it has no
-  power pins, LibreLane's default macro power grid fails (PDN-0217); `src/pdn_cfg.tcl` is
-  LibreLane's own PDN script with that one block skipped when no macro has power pins.
-  The formal top proof excludes the instance (`ifndef FORMAL`), and gate-level simulation
-  uses an empty stub (`test/pemu_signature_stub.v`).
-* It adds no logic.
+* On TopMetal1 (as in the TT art guide's IHP example) the official precheck rejects it:
+  TopMetal1 is reserved for the chip-level grid on CMOS5L (BUGS.md, finding 010).
+* A pin-less macro also needs a modified LibreLane PDN script (PDN-0217).
+* A Metal4 version would have worked around both, but would have cost another full
+  sign-off cycle for no functional gain.
 
-The images in `phys/out/` come from the local OpenROAD run made with the earlier
-TopMetal1 version of the signature; the official layout is the one shown by the GDS viewer
-of the GitHub Actions run.
+The RTL in `src/` is again identical to the frozen hardware (`hw-v0.3-freeze`) apart from a
+version comment; `src/config.json` differs only in the placement density (35 %).
+The images in `phys/out/` come from the local run that still contained the TopMetal1
+signature; the official layout is the one in the GDS viewer of the GitHub Actions run.
 
 Images: `phys/out/layout_dark.png` (whole die, one colour per metal, made by
 `phys/render_nice.py`), `phys/out/signature.png` (close-up), `phys/out/placement.png`
