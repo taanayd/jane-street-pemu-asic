@@ -1,0 +1,20 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+UNITS
+  DATABASE MICRONS 1000 ;
+END UNITS
+
+MACRO pemu_signature
+  CLASS BLOCK ;
+  ORIGIN 0 0 ;
+  FOREIGN pemu_signature 0 0 ;
+  SIZE 68.400 BY 18.000 ;
+  SYMMETRY X Y ;
+  OBS
+    LAYER TopMetal1 ;
+      RECT 0.000 0.000 68.400 18.000 ;
+  END
+END pemu_signature
+
+END LIBRARY
