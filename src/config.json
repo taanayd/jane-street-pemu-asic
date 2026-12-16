@@ -35,11 +35,11 @@
 
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
 
-  "//": "PEMU silicon signature 'TD 2026' (decorative TopMetal1 art, no pins).",
+  "//": "PEMU silicon signature 'TD 2026' (decorative Metal4 art, no pins), placed between two Metal4 power-strap pairs.",
   "//": "https://tinytapeout.com/guides/creating-silicon-art/",
   "MACROS": {
     "pemu_signature": {
-      "instances": { "signature": { "location": [1630, 12], "orientation": "N" } },
+      "instances": { "signature": { "location": [1671.6, 12], "orientation": "N" } },
       "gds": ["dir::../macros/pemu_signature.gds"],
       "lef": ["dir::../macros/pemu_signature.lef"]
     }
