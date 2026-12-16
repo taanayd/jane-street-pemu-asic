@@ -1,0 +1,11 @@
+read_verilog ../src/pemu_fifo.v ../src/pemu_core.v ../src/project.v
+synth -top tt_um_taanayd_pemu -flatten
+dfflibmap -liberty sg13cmos5l_stdcell_typ_1p20V_25C.lib -dont_use sg13cmos5l_lgcp_1 -dont_use sg13cmos5l_sighold -dont_use sg13cmos5l_slgcp_1 -dont_use sg13cmos5l_sdfbbp_1 -dont_use sg13cmos5l_dfrbp_2 
+abc -D 20000 -liberty sg13cmos5l_stdcell_typ_1p20V_25C.lib -dont_use sg13cmos5l_lgcp_1 -dont_use sg13cmos5l_sighold -dont_use sg13cmos5l_slgcp_1 -dont_use sg13cmos5l_sdfbbp_1 -dont_use sg13cmos5l_dfrbp_2 
+opt_clean
+hilomap -singleton -hicell sg13cmos5l_tiehi L_HI -locell sg13cmos5l_tielo L_LO
+insbuf -buf sg13cmos5l_buf_1 A X
+setundef -zero
+opt_clean
+stat -liberty sg13cmos5l_stdcell_typ_1p20V_25C.lib
+write_verilog -noattr -noexpr -nohex -nodec pemu_cmos5l_netlist.v
