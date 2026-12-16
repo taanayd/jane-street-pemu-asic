@@ -35,20 +35,6 @@
 
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
 
-  "//": "PEMU silicon signature 'TD 2026' (decorative Metal4 art, no pins), placed between two Metal4 power-strap pairs.",
-  "//": "https://tinytapeout.com/guides/creating-silicon-art/",
-  "MACROS": {
-    "pemu_signature": {
-      "instances": { "signature": { "location": [1671.6, 12], "orientation": "N" } },
-      "gds": ["dir::../macros/pemu_signature.gds"],
-      "lef": ["dir::../macros/pemu_signature.lef"]
-    }
-  },
-  "IGNORE_DISCONNECTED_MODULES": ["pemu_signature", "signature"],
-  "//": "The signature has no power pins: skip LibreLane's macro PDN grid (src/pdn_cfg.tcl).",
-  "PDN_CFG": "dir::pdn_cfg.tcl",
-  "ERROR_ON_DISCONNECTED_PINS": false,
-
   "//": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
   "//": "!!! DO NOT CHANGE ANYTHING BELOW THIS POINT !!!",
   "//": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
