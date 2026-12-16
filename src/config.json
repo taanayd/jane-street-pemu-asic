@@ -45,6 +45,8 @@
     }
   },
   "IGNORE_DISCONNECTED_MODULES": ["pemu_signature", "signature"],
+  "//": "The signature has no power pins: skip LibreLane's macro PDN grid (src/pdn_cfg.tcl).",
+  "PDN_CFG": "dir::pdn_cfg.tcl",
   "ERROR_ON_DISCONNECTED_PINS": false,
 
   "//": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
