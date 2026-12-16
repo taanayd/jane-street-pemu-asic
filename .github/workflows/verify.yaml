@@ -1,0 +1,43 @@
+name: verify
+on: [push, workflow_dispatch]
+jobs:
+  differential:
+    name: random differential (RTL vs golden model)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: harness self-test (injected model bugs must be detected)
+        run: python3 verif/diff/run_diff.py --selftest --seed 3
+      - name: 10k random programs
+        run: python3 verif/diff/run_diff.py --programs 2000 --cycles 400 --seed ${{ github.run_number }} --batches 5
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: diff-failures
+          path: verif/diff/build/fail_*.txt
+
+  formal:
+    name: formal proofs + mutation analysis
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - name: FIFO (k-induction)
+        run: cd verif/formal && sby -f fifo.sby
+      - name: core (PDR, IMEM 8 and 64) + covers
+        run: cd verif/formal && sby -f core.sby
+      - name: top level (PDR)
+        run: cd verif/formal && sby -f top.sby
+      - name: property mutation analysis (all mutants must be killed)
+        run: cd verif/formal && python3 run_mutants.py
+
+  assemble:
+    name: assemble all firmware
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: for f in firmware/*.pasm; do python3 tools/pemu_asm.py "$f" > /dev/null || exit 1; echo "ok $f"; done
