@@ -1,0 +1,27 @@
+[tasks]
+prove
+prove64
+cover
+
+[options]
+prove: mode prove
+prove64: mode prove
+cover: mode cover
+cover: depth 20
+
+[engines]
+prove: abc pdr
+prove64: abc pdr
+cover: smtbmc yices
+
+[script]
+read_verilog -formal -DFORMAL pemu_fifo.v
+read_verilog -formal -DFORMAL pemu_core.v
+prove: chparam -set IMEM_AW 3 pemu_core
+cover: chparam -set IMEM_AW 3 pemu_core
+prove64: chparam -set IMEM_AW 6 pemu_core
+prep -top pemu_core
+
+[files]
+../../src/pemu_fifo.v
+../../src/pemu_core.v

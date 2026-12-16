@@ -1,0 +1,14 @@
+[options]
+mode prove
+depth 12
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal -DFORMAL pemu_fifo.v
+chparam -set W 4 -set AW 2 pemu_fifo
+prep -top pemu_fifo
+
+[files]
+../../src/pemu_fifo.v

@@ -1,0 +1,16 @@
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read_verilog -formal -DFORMAL pemu_fifo.v
+read_verilog -formal -DFORMAL pemu_core.v
+read_verilog -formal -DFORMAL project.v
+prep -top tt_um_taanayd_pemu
+
+[files]
+../../src/pemu_fifo.v
+../../src/pemu_core.v
+../../src/project.v
