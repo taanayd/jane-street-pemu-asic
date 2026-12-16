@@ -15,6 +15,7 @@ bug.
 | 007 | formal mutation analysis (v0.3) | property set (not RTL) | verification gap |
 | 008 | first run of the flexibility-trial tests | test helper `set_ext` | test bench wrong |
 | 009 | full-chip KLayout DRC of the signature | local patch of the IHP DRC deck | checker wrong (false errors) |
+| 010 | official TT precheck (GitHub Actions) | signature on a forbidden layer | layout rule (TT-specific) |
 
 ---
 
@@ -116,6 +117,19 @@ bug.
 * **Fix**: the patch now writes both angles explicitly (`with_angle(45) + with_angle(-45)`,
   `.without_angle(45).without_angle(-45)`), which is what `absolute` means. The full chip,
   signature included, was re-checked with the corrected deck.
+
+### Finding 010: TopMetal1 is forbidden in CMOS5L project GDS
+
+* **Found by**: the official Tiny Tapeout precheck. Everything else passed (KLayout DRC,
+  pins, boundary, Verilog), but the layer check reported "Forbidden layer
+  TopMetal1.drawing" (126/0) from the signature.
+* **Root cause**: the TT art guide's IHP example draws on TopMetal1, which is fine on
+  SG13G2 tiles, but on SG13CMOS5L TopMetal1 belongs to the chip-level power grid. The local
+  IHP DRC deck has no such rule, so only TT's own precheck could catch it.
+* **Fix**: the signature moved to Metal4, shrunk to 35.8 × 8.5 µm to fit between two
+  Metal4 power-strap pairs, with a Metal4 blockage in its LEF.
+* **Also found on the way**: a pin-less macro makes LibreLane's default macro power grid
+  fail (PDN-0217); fixed with `src/pdn_cfg.tcl` (TAPEOUT.md).
 
 ### Not a bug in PEMU: sigrok 0.7.2's PS/2 decoder misaligns back-to-back frames
 

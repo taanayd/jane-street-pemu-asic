@@ -130,7 +130,7 @@ SG13CMOS5L), separate from the official LibreLane flow that will produce the tap
 | Router DRC / KLayout DRC with IHP's deck | 0 / 0 |
 | Post-route STA, 3 corners, extracted RC | **closes at 50 MHz** (slow-corner setup slack +3.29 ns); 60 MHz misses the slow corner by 40 ps |
 | Gate-level simulation, synthesised and post-route netlists | 21/21 and 21/21 |
-| Signature | "TD 2026" in TopMetal1, 68 × 18 µm, bottom-right corner |
+| Signature | "TD 2026" in Metal4, 35.8 × 8.5 µm, bottom-right corner (TopMetal1 is reserved on CMOS5L, BUGS.md 010) |
 
 The v0.3 ISA made the decode path longer: the slow-corner margin at 50 MHz dropped from
 5.5 ns to 2.7 ns. Spreading the placement (35 % instead of TT's default 60 %) gave some
