@@ -1,0 +1,68 @@
+batch seed=100: 2000 programs, 936000 cycles: MATCH
+batch seed=101: 2000 programs, 936000 cycles: MATCH
+batch seed=102: 2000 programs, 936000 cycles: MATCH
+batch seed=103: 2000 programs, 936000 cycles: MATCH
+batch seed=104: 2000 programs, 936000 cycles: MATCH
+batch seed=105: 2000 programs, 936000 cycles: MATCH
+batch seed=106: 2000 programs, 936000 cycles: MATCH
+batch seed=107: 2000 programs, 936000 cycles: MATCH
+batch seed=108: 2000 programs, 936000 cycles: MATCH
+batch seed=109: 2000 programs, 936000 cycles: MATCH
+
+TOTAL: 20000 random programs, 9360000 cycles compared, 0 mismatches (215s)
+coverage (model events):
+  alu0             4336
+  alu1             4485
+  alu2             4643
+  alu3             4938
+  alu4             5025
+  alu5             4423
+  alu6             4509
+  alu7             4612
+  alu8             4168
+  alu9             4963
+  alu_nop          9323
+  delay_tick       2781151
+  in               69869
+  jmp0_T           53630
+  jmp1_N           9655
+  jmp1_T           27390
+  jmp2_N           5229
+  jmp2_T           26447
+  jmp3_N           7267
+  jmp3_T           32649
+  jmp4_N           5905
+  jmp4_T           20482
+  jmp5_N           5597
+  jmp5_T           32137
+  jmp6_N           8513
+  jmp6_T           16726
+  jmp7_N           8388
+  jmp7_T           23696
+  mov0             5979
+  mov1             5119
+  mov15            5504
+  mov2             5975
+  mov3             5741
+  mov4             5639
+  mov5             5987
+  mov6             5525
+  mov7             5646
+  mov9             5667
+  nop              6994
+  out              68557
+  pull_nb_empty    2913
+  pull_ok          52855
+  pull_stall       29054
+  push_drop        529
+  push_ok          54604
+  push_stall       5346
+  set              56103
+  side             426445
+  side_stalled     611751
+  trace            20378
+  waitE_go         14889
+  waitE_stall      920101
+  waitL_go         21366
+  waitL_stall      411875
+  wait_timeout     13182

@@ -1,0 +1,5 @@
+mutant 'x-- decrements by 2': KILLED
+mutant 'side-set dropped while stalled': KILLED
+mutant 'edge WAIT behaves as level WAIT': KILLED
+mutant 'IN LSB-first inserts at bit width': KILLED
+mutant 'WAIT timeout fires one tick early': KILLED

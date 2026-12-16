@@ -1,0 +1,26 @@
+** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+***************************************************************************************************
+** test.test_host_port                         PASS       85280.00          12.22       6978.49  **
+** test.test_uart_tx_formats                   PASS      323000.00          50.97       6337.26  **
+** test.test_uart_rx                           PASS      342640.00          55.63       6159.39  **
+** test.test_spi_all_modes_core1               PASS      444300.00          72.04       6167.33  **
+** test.test_i2c_eeprom_stretch_rstart         PASS      341900.00          56.72       6028.10  **
+** test.test_jtag_idcode_bypass                PASS      182700.00          29.58       6176.64  **
+** test.test_swd_dpidr_read                    PASS      354060.00          59.30       5970.38  **
+** test.test_ps2_rx_input_only_pins            PASS      149500.00          22.78       6562.05  **
+** test.test_ws2812                            PASS      158080.00          26.59       5944.31  **
+** test.test_replay_and_capture_exact_timing   PASS      529100.00          82.77       6392.60  **
+** test.test_trace_markers_inputs_overflow     PASS      127140.00          18.93       6714.99  **
+** test.test_pin_ownership                     PASS       99700.00          15.18       6568.82  **
+** test.test_two_cores_concurrently            PASS      162440.00          25.90       6272.37  **
+** test.test_uart_tx_onchip_parity             PASS      139520.00          23.64       5902.46  **
+** test.test_uart_autobaud                     PASS      430520.00          68.22       6311.21  **
+** test.test_onewire_read_rom                  PASS     1407900.00         231.63       6078.14  **
+** test.test_can_tx_ack_and_arbitration        PASS      457500.00          73.88       6192.80  **
+** test.test_trial_hd44780_4bit                PASS     3651900.00         612.43       5962.97  **
+** test.test_trial_lin_master                  PASS      605500.00         110.25       5491.82  **
+** test.test_trial_biphase_mark                PASS      298780.00          55.44       5389.55  **
+** test.test_trial_quadrature_counter          PASS     1359700.00         359.66       3780.54  **
+***************************************************************************************************
+** TESTS=21 PASS=21 FAIL=0 SKIP=0                      11651160.02        2063.80       5645.49  **
+***************************************************************************************************

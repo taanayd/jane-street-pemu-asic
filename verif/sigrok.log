@@ -1,0 +1,18 @@
+sigrok-cli 0.7.2
+
+PASS  can          id ['0x123'] data ['0xde', '0xad', '0xbe', '0xef'] warnings []
+PASS  hd44780      31+1 nibbles latched on E (RS, D7..D4), match
+PASS  i2c_eeprom   addr ['W50', 'W50', 'R50', 'W48'] data ['0x10', '0xde', '0xad', '0x42', '0x10', '0xde', '0xad', '0x42']
+PASS  jtag         DR TDO ['1beef0d5', '9a'] IR TDI ['f']
+PASS  lin          3 frames, PID parity ok, checksums match
+PASS  onewire      presence True, READ ROM True, ROM 0x740000075c31aa28
+PASS  ps2          first frame 0x1c (decoder off-by-one, see source)
+PASS  quadrature   600 positions tracked by sigrok, agree with the test's reference
+PASS  spi_mode0    MOSI ['0x9f', '0x0', '0x5a', '0xc3'] MISO ['0x11', '0xef', '0x80', '0x1']
+PASS  spi_mode1    MOSI ['0x9f', '0x0', '0x5a', '0xc3'] MISO ['0x11', '0xef', '0x80', '0x1']
+PASS  spi_mode2    MOSI ['0x9f', '0x0', '0x5a', '0xc3'] MISO ['0x11', '0xef', '0x80', '0x1']
+PASS  spi_mode3    MOSI ['0x9f', '0x0', '0x5a', '0xc3'] MISO ['0x11', '0xef', '0x80', '0x1']
+PASS  swd          ['IDCODE', 'OK', '0x2ba01477']
+PASS  uart_8e1     bytes ['0x0', '0x1', '0x7f', '0xa5', '0xff', '0x3c'], errors 0
+
+14/14 recordings decoded by sigrok as expected

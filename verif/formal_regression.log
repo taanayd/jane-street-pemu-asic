@@ -1,0 +1,287 @@
+SBY 13:00:14 [fifo] Removing directory '/home/claude/pemu/verif/formal/fifo'.
+SBY 13:00:15 [fifo] Copy '/home/claude/pemu/src/pemu_fifo.v' to '/home/claude/pemu/verif/formal/fifo/src/pemu_fifo.v'.
+SBY 13:00:15 [fifo] engine_0: smtbmc yices
+SBY 13:00:15 [fifo] base: starting process "cd fifo/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:00:15 [fifo] base: finished (returncode=0)
+SBY 13:00:15 [fifo] prep: starting process "cd fifo/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:00:15 [fifo] prep: finished (returncode=0)
+SBY 13:00:15 [fifo] smt2: starting process "cd fifo/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 13:00:15 [fifo] smt2: finished (returncode=0)
+SBY 13:00:15 [fifo] engine_0.basecase: starting process "cd fifo; yosys-smtbmc -s yices --presat --unroll --noprogress -t 12  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 13:00:15 [fifo] engine_0.induction: starting process "cd fifo; yosys-smtbmc -s yices --presat --unroll -i --noprogress -t 12  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 13:00:16 [fifo] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 13:00:16 [fifo] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 13:00:16 [fifo] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 13:00:16 [fifo] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 13:00:16 [fifo] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 13:00:16 [fifo] engine_0.induction: ##   0:00:00  Status: passed
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 13:00:16 [fifo] engine_0.induction: finished (returncode=0)
+SBY 13:00:16 [fifo] engine_0.induction: Status returned by engine for induction: pass
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 13:00:16 [fifo] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 13:00:16 [fifo] engine_0.basecase: finished (returncode=0)
+SBY 13:00:16 [fifo] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 13:00:16 [fifo] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 13:00:16 [fifo] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 13:00:16 [fifo] summary: engine_0 (smtbmc yices) returned pass for basecase
+SBY 13:00:16 [fifo] summary: engine_0 (smtbmc yices) returned pass for induction
+SBY 13:00:16 [fifo] summary: engine_0 did not produce any traces
+SBY 13:00:16 [fifo] summary: successful proof by k-induction.
+SBY 13:00:16 [fifo] DONE (PASS, rc=0)
+SBY 13:00:17 [core_prove] Removing directory '/home/claude/pemu/verif/formal/core_prove'.
+SBY 13:00:17 [core_prove] Copy '/home/claude/pemu/src/pemu_fifo.v' to '/home/claude/pemu/verif/formal/core_prove/src/pemu_fifo.v'.
+SBY 13:00:17 [core_prove] Copy '/home/claude/pemu/src/pemu_core.v' to '/home/claude/pemu/verif/formal/core_prove/src/pemu_core.v'.
+SBY 13:00:17 [core_prove] engine_0: abc pdr
+SBY 13:00:17 [core_prove64] Removing directory '/home/claude/pemu/verif/formal/core_prove64'.
+SBY 13:00:17 [core_prove64] Copy '/home/claude/pemu/src/pemu_fifo.v' to '/home/claude/pemu/verif/formal/core_prove64/src/pemu_fifo.v'.
+SBY 13:00:17 [core_prove64] Copy '/home/claude/pemu/src/pemu_core.v' to '/home/claude/pemu/verif/formal/core_prove64/src/pemu_core.v'.
+SBY 13:00:17 [core_prove64] engine_0: abc pdr
+SBY 13:00:17 [core_cover] Removing directory '/home/claude/pemu/verif/formal/core_cover'.
+SBY 13:00:17 [core_cover] Copy '/home/claude/pemu/src/pemu_fifo.v' to '/home/claude/pemu/verif/formal/core_cover/src/pemu_fifo.v'.
+SBY 13:00:17 [core_cover] Copy '/home/claude/pemu/src/pemu_core.v' to '/home/claude/pemu/verif/formal/core_cover/src/pemu_core.v'.
+SBY 13:00:17 [core_cover] engine_0: smtbmc yices
+SBY 13:00:17 [core_prove] base: starting process "cd core_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:00:17 [core_prove64] base: starting process "cd core_prove64/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:00:18 [core_prove] base: finished (returncode=0)
+SBY 13:00:18 [core_prove64] base: finished (returncode=0)
+SBY 13:00:18 [core_cover] base: starting process "cd core_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:00:18 [core_prove] prep: starting process "cd core_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:00:18 [core_prove] prep: finished (returncode=0)
+SBY 13:00:18 [core_prove64] prep: starting process "cd core_prove64/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:00:19 [core_prove64] prep: finished (returncode=0)
+SBY 13:00:19 [core_prove] aig: starting process "cd core_prove/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:00:19 [core_cover] base: finished (returncode=0)
+SBY 13:00:19 [core_prove64] aig: starting process "cd core_prove64/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:00:24 [core_prove] aig: finished (returncode=0)
+SBY 13:00:24 [core_cover] prep: starting process "cd core_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:00:24 [core_cover] prep: finished (returncode=0)
+SBY 13:00:24 [core_prove] engine_0: starting process "cd core_prove; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -I engine_0/invariants.pla; write_cex -a engine_0/trace.aiw'"
+SBY 13:00:24 [core_prove] engine_0: ABC command line: "read_aiger model/design_aiger.aig; fold; strash; pdr -v -I engine_0/invariants.pla; write_cex -a engine_0/trace.aiw".
+SBY 13:00:24 [core_prove] engine_0: Warning: The last 2 outputs are interpreted as constraints.
+SBY 13:00:24 [core_prove] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 0. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 13:00:24 [core_prove] engine_0: Frame Clauses                                                     Max Queue Flops Cex      Time
+SBY 13:00:24 [core_prove] engine_0: 1 : 0 32                                                                1    34      0.02 sec
+SBY 13:00:25 [core_prove64] aig: finished (returncode=0)
+SBY 13:00:25 [core_cover] smt2: starting process "cd core_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 13:00:25 [core_cover] smt2: finished (returncode=0)
+SBY 13:00:25 [core_prove64] engine_0: starting process "cd core_prove64; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -I engine_0/invariants.pla; write_cex -a engine_0/trace.aiw'"
+SBY 13:00:26 [core_prove64] engine_0: ABC command line: "read_aiger model/design_aiger.aig; fold; strash; pdr -v -I engine_0/invariants.pla; write_cex -a engine_0/trace.aiw".
+SBY 13:00:26 [core_prove64] engine_0: Warning: The last 2 outputs are interpreted as constraints.
+SBY 13:00:26 [core_prove64] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 0. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 13:00:26 [core_prove64] engine_0: Frame Clauses                                                     Max Queue Flops Cex      Time
+SBY 13:00:26 [core_prove64] engine_0: 1 : 0 32                                                                1    34      0.04 sec
+SBY 13:00:30 [core_prove] engine_0: 2 : 0 39 3878                                                           4   658      2.89 sec
+SBY 13:00:31 [core_prove] engine_0: 3 : 0 40 20 4264                                                        3   852      3.53 sec
+SBY 13:00:32 [core_prove] engine_0: 4 : 0 40 20 9 4273                                                      2   852      3.72 sec
+SBY 13:00:32 [core_prove] engine_0: 5 : 0 40 20 5 7 4279                                                    2   852      3.95 sec
+SBY 13:00:33 [core_prove] engine_0: 6 : 0 40 19 4 4 7 4279                                                  1   852      4.18 sec
+SBY 13:00:33 [core_prove] engine_0: 7 : 0 40 19 4 4 7 7 4282                                                2   852      4.36 sec
+SBY 13:00:34 [core_prove] engine_0: 8 : 0 40 19 4 4 7 6 8 4284                                              1   852      4.60 sec
+SBY 13:00:34 [core_prove] engine_0: 9 : 0 40 19 4 4 7 6 8 6 4286                                            1   852      4.85 sec
+SBY 13:00:34 [core_prove] engine_0: 10 : 0 40 19 4 4 7 6 8 6 2 4286                                          1   852      5.03 sec
+SBY 13:00:35 [core_prove] engine_0: 11 : 0 40 19 4 4 7 6 8 6 2 0 4286                                        0   852      5.18 sec
+SBY 13:00:35 [core_prove] engine_0: Invariant F[10] : 4286 clauses with 852 flops (out of 1034) (cex = 0, ave = 9.94)
+SBY 13:00:35 [core_prove] engine_0: Verification of invariant with 4286 clauses was successful.  Time =     0.05 sec
+SBY 13:00:35 [core_prove] engine_0: Block =  193  Oblig =  8590  Clause =  4396  Call = 74988 (sat=32.9%)  Cex =   0  Start = 241
+SBY 13:00:35 [core_prove] engine_0: SAT solving =     2.35 sec ( 44.85 %)
+SBY 13:00:35 [core_prove] engine_0: unsat     =     0.38 sec (  7.17 %)
+SBY 13:00:35 [core_prove] engine_0: sat       =     1.97 sec ( 37.68 %)
+SBY 13:00:35 [core_prove] engine_0: Generalize  =     2.45 sec ( 46.72 %)
+SBY 13:00:35 [core_prove] engine_0: Push clause =     1.68 sec ( 32.18 %)
+SBY 13:00:35 [core_prove] engine_0: Ternary sim =     0.25 sec (  4.72 %)
+SBY 13:00:35 [core_prove] engine_0: Containment =     0.12 sec (  2.22 %)
+SBY 13:00:35 [core_prove] engine_0: CNF compute =     0.60 sec ( 11.51 %)
+SBY 13:00:35 [core_prove] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 13:00:35 [core_prove] engine_0: TOTAL       =     5.24 sec (100.00 %)
+SBY 13:00:35 [core_prove] engine_0: Property proved.  Time =     5.25 sec
+SBY 13:00:35 [core_prove] engine_0: Counter-example is not available.
+SBY 13:00:35 [core_prove] engine_0: finished (returncode=0)
+SBY 13:00:35 [core_prove] engine_0: Status returned by engine: PASS
+SBY 13:00:35 [core_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:18 (18)
+SBY 13:00:35 [core_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:12 (12)
+SBY 13:00:35 [core_prove] summary: engine_0 (abc pdr) returned PASS
+SBY 13:00:35 [core_prove] summary: engine_0 did not produce any traces
+SBY 13:00:35 [core_prove] DONE (PASS, rc=0)
+SBY 13:00:35 [core_cover] engine_0: starting process "cd core_cover; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 20  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Solver: yices
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Reached cover statement at pemu_core.v:331.85-333.45 ($cover$pemu_core.v:331$1925) in step 3.
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Reached cover statement at pemu_core.v:330.47-331.84 ($cover$pemu_core.v:330$1924) in step 3.
+SBY 13:00:35 [core_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Reached cover statement at pemu_core.v:329.70-330.46 ($cover$pemu_core.v:329$1923) in step 4.
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Checking cover reachability in step 4..
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Reached cover statement at pemu_core.v:327.57-328.84 ($cover$pemu_core.v:327$1921) in step 4.
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Checking cover reachability in step 4..
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Checking cover reachability in step 5..
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Checking cover reachability in step 6..
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Checking cover reachability in step 7..
+SBY 13:00:36 [core_cover] engine_0: ##   0:00:01  Reached cover statement at pemu_core.v:328.85-329.69 ($cover$pemu_core.v:328$1922) in step 7.
+SBY 13:00:37 [core_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace4.vcd
+SBY 13:00:37 [core_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY 13:00:37 [core_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace4.smtc
+SBY 13:00:37 [core_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY 13:00:37 [core_cover] engine_0: ##   0:00:02  Status: passed
+SBY 13:00:37 [core_cover] engine_0: finished (returncode=0)
+SBY 13:00:37 [core_cover] engine_0: Status returned by engine: pass
+SBY 13:00:37 [core_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:20 (20)
+SBY 13:00:37 [core_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:14 (14)
+SBY 13:00:37 [core_cover] summary: engine_0 (smtbmc yices) returned pass
+SBY 13:00:37 [core_cover] summary: cover trace: core_cover/engine_0/trace0.vcd
+SBY 13:00:37 [core_cover] summary:   reached cover statement pemu_core.$cover$pemu_core.v:331$1925 at pemu_core.v:331.85-333.45 in step 3
+SBY 13:00:37 [core_cover] summary: cover trace: core_cover/engine_0/trace1.vcd
+SBY 13:00:37 [core_cover] summary:   reached cover statement pemu_core.$cover$pemu_core.v:330$1924 at pemu_core.v:330.47-331.84 in step 3
+SBY 13:00:37 [core_cover] summary: cover trace: core_cover/engine_0/trace2.vcd
+SBY 13:00:37 [core_cover] summary:   reached cover statement pemu_core.$cover$pemu_core.v:329$1923 at pemu_core.v:329.70-330.46 in step 4
+SBY 13:00:37 [core_cover] summary: cover trace: core_cover/engine_0/trace3.vcd
+SBY 13:00:37 [core_cover] summary:   reached cover statement pemu_core.$cover$pemu_core.v:327$1921 at pemu_core.v:327.57-328.84 in step 4
+SBY 13:00:37 [core_cover] summary: cover trace: core_cover/engine_0/trace4.vcd
+SBY 13:00:37 [core_cover] summary:   reached cover statement pemu_core.$cover$pemu_core.v:328$1922 at pemu_core.v:328.85-329.69 in step 7
+SBY 13:00:37 [core_cover] DONE (PASS, rc=0)
+SBY 13:00:40 [core_prove64] engine_0: 2 : 0 39 4191                                                           4   674      8.18 sec
+SBY 13:00:41 [core_prove64] engine_0: 3 : 0 40 15 4568                                                        3   870      9.28 sec
+SBY 13:00:41 [core_prove64] engine_0: 4 : 0 40 15 11 4580                                                     2   870      9.49 sec
+SBY 13:00:41 [core_prove64] engine_0: 5 : 0 40 15 6 9 4583                                                    2   870      9.69 sec
+SBY 13:00:41 [core_prove64] engine_0: 6 : 0 40 15 6 5 6 4590                                                  1   870      9.90 sec
+SBY 13:00:42 [core_prove64] engine_0: 7 : 0 40 15 6 5 6 7 4591                                                2   870     10.10 sec
+SBY 13:00:42 [core_prove64] engine_0: 8 : 0 40 15 6 5 6 5 12 4595                                             1   870     10.42 sec
+SBY 13:00:42 [core_prove64] engine_0: 9 : 0 40 15 6 5 6 5 12 6 4595                                           1   870     10.68 sec
+SBY 13:00:42 [core_prove64] engine_0: 10 : 0 40 15 6 5 6 5 12 6 2 4597                                         1   870     10.86 sec
+SBY 13:00:43 [core_prove64] engine_0: 11 : 0 40 15 6 5 6 5 12 6 2 2 4597                                       1   870     11.05 sec
+SBY 13:00:43 [core_prove64] engine_0: 12 : 0 40 15 6 5 6 5 12 6 2 2 0 4597                                     0   870     11.23 sec
+SBY 13:00:43 [core_prove64] engine_0: Invariant F[11] : 4597 clauses with 870 flops (out of 1948) (cex = 0, ave = 9.92)
+SBY 13:00:43 [core_prove64] engine_0: Verification of invariant with 4597 clauses was successful.  Time =     0.04 sec
+SBY 13:00:43 [core_prove64] engine_0: Block =  198  Oblig =  9213  Clause =  4708  Call = 85241 (sat=31.0%)  Cex =   0  Start = 275
+SBY 13:00:43 [core_prove64] engine_0: SAT solving =     6.00 sec ( 53.17 %)
+SBY 13:00:43 [core_prove64] engine_0: unsat     =     0.44 sec (  3.86 %)
+SBY 13:00:43 [core_prove64] engine_0: sat       =     5.56 sec ( 49.31 %)
+SBY 13:00:43 [core_prove64] engine_0: Generalize  =     6.19 sec ( 54.88 %)
+SBY 13:00:43 [core_prove64] engine_0: Push clause =     1.89 sec ( 16.76 %)
+SBY 13:00:43 [core_prove64] engine_0: Ternary sim =     0.41 sec (  3.65 %)
+SBY 13:00:43 [core_prove64] engine_0: Containment =     0.19 sec (  1.65 %)
+SBY 13:00:43 [core_prove64] engine_0: CNF compute =     0.62 sec (  5.51 %)
+SBY 13:00:43 [core_prove64] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 13:00:43 [core_prove64] engine_0: TOTAL       =    11.28 sec (100.00 %)
+SBY 13:00:43 [core_prove64] engine_0: Property proved.  Time =    11.30 sec
+SBY 13:00:43 [core_prove64] engine_0: Counter-example is not available.
+SBY 13:00:43 [core_prove64] engine_0: finished (returncode=0)
+SBY 13:00:43 [core_prove64] engine_0: Status returned by engine: PASS
+SBY 13:00:43 [core_prove64] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:26 (26)
+SBY 13:00:43 [core_prove64] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:25 (25)
+SBY 13:00:43 [core_prove64] summary: engine_0 (abc pdr) returned PASS
+SBY 13:00:43 [core_prove64] summary: engine_0 did not produce any traces
+SBY 13:00:43 [core_prove64] DONE (PASS, rc=0)
+SBY 13:00:43 [top] Removing directory '/home/claude/pemu/verif/formal/top'.
+SBY 13:00:43 [top] Copy '/home/claude/pemu/src/pemu_fifo.v' to '/home/claude/pemu/verif/formal/top/src/pemu_fifo.v'.
+SBY 13:00:43 [top] Copy '/home/claude/pemu/src/pemu_core.v' to '/home/claude/pemu/verif/formal/top/src/pemu_core.v'.
+SBY 13:00:43 [top] Copy '/home/claude/pemu/src/project.v' to '/home/claude/pemu/verif/formal/top/src/project.v'.
+SBY 13:00:43 [top] engine_0: abc pdr
+SBY 13:00:43 [top] base: starting process "cd top/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:00:44 [top] base: finished (returncode=0)
+SBY 13:00:44 [top] prep: starting process "cd top/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:00:44 [top] prep: finished (returncode=0)
+SBY 13:00:44 [top] aig: starting process "cd top/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:00:52 [top] aig: finished (returncode=0)
+SBY 13:00:52 [top] engine_0: starting process "cd top; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -I engine_0/invariants.pla; write_cex -a engine_0/trace.aiw'"
+SBY 13:00:52 [top] engine_0: ABC command line: "read_aiger model/design_aiger.aig; fold; strash; pdr -v -I engine_0/invariants.pla; write_cex -a engine_0/trace.aiw".
+SBY 13:00:52 [top] engine_0: Warning: The last 4 outputs are interpreted as constraints.
+SBY 13:00:52 [top] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 0. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 13:00:52 [top] engine_0: Frame Clauses                                                     Max Queue Flops Cex      Time
+SBY 13:00:52 [top] engine_0: 1 : 0 79                                                                1    84      0.19 sec
+SBY 13:01:26 [top] engine_0: 2 : 0 90 8214                                                           4  1407     32.22 sec
+SBY 13:01:32 [top] engine_0: 3 : 0 85 18 9011                                                        2  1902     38.42 sec
+SBY 13:01:35 [top] engine_0: 4 : 0 85 16 10 9382                                                     2  2058     41.55 sec
+SBY 13:01:37 [top] engine_0: 5 : 0 85 16 8 29 9419                                                   2  2074     43.07 sec
+SBY 13:01:39 [top] engine_0: 6 : 0 85 16 6 22 33 9686                                                3  2163     45.85 sec
+SBY 13:01:41 [top] engine_0: 7 : 0 85 16 6 22 19 20 9698                                             2  2163     46.92 sec
+SBY 13:01:42 [top] engine_0: 8 : 0 85 16 6 22 19 14 15 9710                                          2  2163     47.94 sec
+SBY 13:01:43 [top] engine_0: 9 : 0 85 16 6 22 19 14 12 14 9718                                       1  2163     49.05 sec
+SBY 13:01:44 [top] engine_0: 10 : 0 85 16 6 22 19 14 12 14 20 9721                                    1  2163     50.17 sec
+SBY 13:01:45 [top] engine_0: 11 : 0 85 16 6 22 19 14 12 14 20 26 9728                                 1  2163     51.41 sec
+SBY 13:01:46 [top] engine_0: 12 : 0 85 16 6 22 19 14 12 14 20 26 12 9733                              2  2163     52.45 sec
+SBY 13:01:47 [top] engine_0: 13 : 0 85 16 6 22 19 14 12 14 20 26 11 9 9736                            1  2163     53.52 sec
+SBY 13:01:48 [top] engine_0: 14 : 0 85 16 6 22 19 14 12 14 20 26 11 9 5 9737                          1  2163     54.29 sec
+SBY 13:01:49 [top] engine_0: 15 : 0 85 16 6 22 19 14 12 14 20 26 11 9 5 8 9739                        1  2163     55.29 sec
+SBY 13:01:50 [top] engine_0: 16 : 0 85 16 6 22 19 14 12 14 20 26 11 9 5 8 3 9741                      1  2163     56.29 sec
+SBY 13:01:51 [top] engine_0: 17 : 0 85 16 6 22 19 14 12 14 20 26 11 9 5 8 3 5 9742                    1  2163     57.36 sec
+SBY 13:01:52 [top] engine_0: 18 : 0 85 16 6 22 19 14 12 14 20 26 11 9 5 8 3 5 3 9743                  1  2163     58.25 sec
+SBY 13:01:53 [top] engine_0: 19 : 0 85 16 6 22 19 14 12 14 20 26 11 9 5 8 3 5 3 1 9743                1  2163     59.15 sec
+SBY 13:01:54 [top] engine_0: 20 : 0 85 16 6 22 19 14 12 14 20 26 11 9 5 8 3 5 3 1 0 9743              0  2163     60.09 sec
+SBY 13:01:54 [top] engine_0: Invariant F[19] : 9743 clauses with 2154 flops (out of 4497) (cex = 0, ave = 10.15)
+SBY 13:01:54 [top] engine_0: Verification of invariant with 9743 clauses was successful.  Time =     0.17 sec
+SBY 13:01:54 [top] engine_0: Block =  520  Oblig = 19590  Clause = 10064  Call =258668 (sat=23.3%)  Cex =   0  Start = 840
+SBY 13:01:54 [top] engine_0: SAT solving =    30.38 sec ( 50.40 %)
+SBY 13:01:54 [top] engine_0: unsat     =     1.92 sec (  3.19 %)
+SBY 13:01:54 [top] engine_0: sat       =    28.46 sec ( 47.22 %)
+SBY 13:01:54 [top] engine_0: Generalize  =    29.11 sec ( 48.29 %)
+SBY 13:01:54 [top] engine_0: Push clause =    15.98 sec ( 26.52 %)
+SBY 13:01:54 [top] engine_0: Ternary sim =     2.02 sec (  3.35 %)
+SBY 13:01:54 [top] engine_0: Containment =     0.91 sec (  1.51 %)
+SBY 13:01:54 [top] engine_0: CNF compute =     3.24 sec (  5.37 %)
+SBY 13:01:54 [top] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 13:01:54 [top] engine_0: TOTAL       =    60.28 sec (100.00 %)
+SBY 13:01:54 [top] engine_0: Property proved.  Time =    60.34 sec
+SBY 13:01:54 [top] engine_0: Counter-example is not available.
+SBY 13:01:54 [top] engine_0: finished (returncode=0)
+SBY 13:01:54 [top] engine_0: Status returned by engine: PASS
+SBY 13:01:54 [top] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:11 (71)
+SBY 13:01:54 [top] summary: Elapsed process time [H:MM:SS (secs)]: 0:01:08 (68)
+SBY 13:01:54 [top] summary: engine_0 (abc pdr) returned PASS
+SBY 13:01:54 [top] summary: engine_0 did not produce any traces
+SBY 13:01:54 [top] DONE (PASS, rc=0)
+KILLED   side-set dropped while stalled
+KILLED   delay field ignored
+KILLED   PULL pops FIFO while stalled
+KILLED   x-- does not decrement
+KILLED   tick ignores divider
+KILLED   WAIT timeout never fires
+KILLED   bus compare ignores last OUT bit
+KILLED   timeout countdown also runs without timeout mode
+KILLED   stall advances pc
+KILLED   ownership mask ignored on OE
+KILLED   ownership error not sticky
+11/11 mutants killed
