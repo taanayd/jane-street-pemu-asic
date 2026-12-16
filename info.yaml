@@ -1,0 +1,58 @@
+# Tiny Tapeout project information
+project:
+  title:        "PEMU - Programmable Protocol Emulator"
+  author:       "Tanay Das"
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Two cycle-exact pin CPUs run UART/SPI/I2C/JTAG/SWD/CAN/1-Wire/LIN as firmware, with timestamped capture and replay"
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     50000000       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 202x155 uM.
+  tiles: "8x4"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4 or 8x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_taanayd_pemu"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "pemu_core.v"
+    - "pemu_fifo.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "HOST_SCK"
+  ui[1]: "HOST_CS_N"
+  ui[2]: "HOST_MOSI"
+  ui[3]: "P8"
+  ui[4]: "P9"
+  ui[5]: "P10"
+  ui[6]: "P11"
+  ui[7]: "P12"
+
+  # Outputs
+  uo[0]: "HOST_MISO"
+  uo[1]: "FLAG0"
+  uo[2]: "FLAG1"
+  uo[3]: "RXNE0"
+  uo[4]: "RXNE1"
+  uo[5]: "TRACE_NE"
+  uo[6]: "OWN_ERR"
+  uo[7]: "TRACE_OVF"
+
+  # Bidirectional pins
+  uio[0]: "P0"
+  uio[1]: "P1"
+  uio[2]: "P2"
+  uio[3]: "P3"
+  uio[4]: "P4"
+  uio[5]: "P5"
+  uio[6]: "P6"
+  uio[7]: "P7"
+
+# Do not change!
+yaml_version: 6
