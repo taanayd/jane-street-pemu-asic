@@ -9,11 +9,11 @@ MACRO pemu_signature
   CLASS BLOCK ;
   ORIGIN 0 0 ;
   FOREIGN pemu_signature 0 0 ;
-  SIZE 68.400 BY 18.000 ;
+  SIZE 35.800 BY 8.500 ;
   SYMMETRY X Y ;
   OBS
-    LAYER TopMetal1 ;
-      RECT 0.000 0.000 68.400 18.000 ;
+    LAYER Metal4 ;
+      RECT 0.000 0.000 35.800 8.500 ;
   END
 END pemu_signature
 
