@@ -1,0 +1,16 @@
+NEC infrared remote transmitter (38 kHz carrier)
+DMX512 transmitter (break, mark-after-break, 250 kbaud 8N2)
+LIN 2.x master frame (break, sync, protected ID, data, enhanced checksum)
+HD44780 character LCD, 4-bit parallel write
+Wiegand 26-bit receiver
+Manchester (IEEE 802.3 convention) encoder
+SAE J2716 SENT transmitter
+DShot600 ESC command transmitter
+Microwire 93C46 EEPROM read
+MDIO (IEEE 802.3 clause 22) register read
+I2S stereo transmitter (16-bit samples)
+Quadrature encoder position counter
+RC servo PWM (50 Hz, 1-2 ms pulses)
+DHT22 temperature/humidity sensor reader
+SPI slave (mode 0) with register file response
+Biphase-mark (S/PDIF-style) encoder
