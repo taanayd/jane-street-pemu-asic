@@ -1,0 +1,24 @@
+.DS_Store
+.idea
+*.vcd
+*.fst
+*.fst.hier
+runs
+tt_submission
+src/user_config.json
+src/config_merged.json
+test/sim_build
+test/__pycache__/
+test/results.xml
+test/gate_level_netlist.v
+
+# PEMU
+**/__pycache__/
+verif/diff/build/
+verif/formal/*/
+!verif/formal/
+phys/out/*.odb
+phys/out/pemu_routed.def
+test/vcd/
+phys/out/tt_um_taanayd_pemu.gds
+phys/out/pemu_routed.spef
