@@ -68,9 +68,8 @@ was changed and no layout geometry was touched.
 
 ![layout](phys/out/layout_dark.png)
 
-The signature in the bottom-right corner is "TD 2026" in TopMetal1 (Tanay Das), added as
-Tiny Tapeout silicon art ([close-up](phys/out/signature.png), details in
-[docs/TAPEOUT.md](docs/TAPEOUT.md#silicon-signature)).
+The local layout render above still shows a small "TD 2026" signature that was tried as
+silicon art and removed before submission (see [docs/TAPEOUT.md](docs/TAPEOUT.md#silicon-signature-tried-then-removed)).
 
 ## Documentation
 
@@ -100,7 +99,6 @@ verif/sigrok/ independent decode of recorded waveforms with sigrok
 trial/        flexibility trial: rules, pool, draw script, results
 test/         cocotb end-to-end tests (RTL and gate level)
 phys/         CMOS5L synthesis + OpenROAD P&R / STA scripts and reports
-macros/       silicon signature (TopMetal1 art), made by tools/make_signature.py
 ```
 
 ## Quick start
